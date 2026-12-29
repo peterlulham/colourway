@@ -77,6 +77,23 @@ describe('Tiling Layout Engine', () => {
         expect(panels.length).toBe(5);
     });
 
+    test('editing a new random colour leaves the original panel unchanged', () => {
+        const original = app.panels[0].colour;
+        app.addBtn.click();
+        const generated = app.panels[1].colour;
+        const panels = () => document.querySelectorAll('.panel');
+        panels()[1].click();
+        expect(app.hexInput.value).toBe(generated.toUpperCase());
+
+        const replacement = generated === '#112233' ? '#445566' : '#112233';
+        app.hexInput.value = replacement;
+        app.hexInput.dispatchEvent(new Event('input'));
+        app.closeModalBtn.click();
+        panels()[1].click();
+        expect(app.hexInput.value).toBe(replacement);
+        expect(app.panels[0].colour).toBe(original);
+    });
+
     test('dwindling pattern verification', () => {
         app.addPanel(); // 2
         app.addPanel(); // 3
